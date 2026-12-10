@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Raissa</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffe4ec, #fff5f8, #fbd6e5);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    z-index: 2;
+}
+
+h1 {
+    color: #d85b88;
+    font-size: clamp(25px, 6vw, 38px);
+    letter-spacing: 1px;
+    animation: fade 2s ease;
+}
+
+h2 {
+    color: #bd6586;
+    font-size: clamp(18px, 4vw, 25px);
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+/* BUNGA THUMBELINA */
+.flowers {
+    font-size: 35px;
+    margin-bottom: 25px;
+    animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+/* KUE */
+.cake {
+    position: relative;
+    width: 170px;
+    height: 150px;
+    margin: 65px auto 35px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.plate {
+    position: absolute;
+    width: 195px;
+    height: 15px;
+    background: #fff;
+    border-radius: 50%;
+    bottom: 0;
+    left: -12px;
+    box-shadow: 0 5px 12px #e9a8bd;
+}
+
+.bottom {
+    position: absolute;
+    width: 170px;
+    height: 65px;
+    bottom: 12px;
+    background: #f5a0bc;
+    border-radius: 12px 12px 8px 8px;
+}
+
+.top {
+    position: absolute;
+    width: 170px;
+    height: 35px;
+    bottom: 60px;
+    background: #fff0f5;
+    border-radius: 50%;
+}
+
+.candle {
+    position: absolute;
+    width: 9px;
+    height: 38px;
+    background: #fff;
+    bottom: 90px;
+    left: 80px;
+    border-radius: 4px;
+    border-top: 4px solid #e987aa;
+}
+
+.flame {
+    position: absolute;
+    width: 16px;
+    height: 23px;
+    background: #ffbd4a;
+    border-radius: 50% 50% 50% 50%;
+    bottom: 124px;
+    left: 76px;
+    box-shadow: 0 0 15px #ffbd4a;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-5deg); }
+    to { transform: scale(1.2) rotate(5deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* LOVE MELAYANG */
+.love {
+    position: absolute;
+    bottom: -30px;
+    color: #ec7ca2;
+    animation: float 7s linear infinite;
+    opacity: .8;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ANIMASI MASUK */
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    color: #d77b9c;
+    font-size: 27px;
+    margin-top: 25px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="flowers">🌸 🌷 🌸</div>
+
+    <h1>Selamat Bertumbuh Usia</h1>
+    <h2>RAISSA FINNA AMANDA</h2>
+
+    <div class="cake">
+        <div class="flame"></div>
+        <div class="candle"></div>
+        <div class="top"></div>
+        <div class="bottom"></div>
+        <div class="plate"></div>
+    </div>
+
+    <div class="footer">♡ ♥ ♡</div>
+
+</div>
+
+<script>
+function createLove() {
+    const love = document.createElement("div");
+    love.className = "love";
+    love.innerHTML = ["♥", "♡", "💗", "💕"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    love.style.left = Math.random() * 100 + "vw";
+    love.style.fontSize = (15 + Math.random() * 20) + "px";
+    love.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(love);
+
+    setTimeout(() => love.remove(), 10000);
+}
+
+setInterval(createLove, 600);
+</script>
+
+</body>
+</html>
